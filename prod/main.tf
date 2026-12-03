@@ -28,3 +28,11 @@ module "ecr_repository" {
   force_delete         = var.force_delete
   max_image_count      = var.max_image_count
 }
+
+module "iam" {
+  source              = "../modules/iam"
+  github_allowed_subs = var.github_allowed_subs
+  ecr_repo_arns       = [for v in module.ecr_repository : v.repository_arn]
+  environment         = var.environment
+
+}

@@ -57,3 +57,14 @@ variable "image_tag_mutability" {
   type        = string
   default     = "IMMUTABLE"
 }
+
+variable "github_allowed_subs" {
+  type = list(string)
+  default = [
+    "repo:7ussen2del/DevyOpsy-frontend:ref:refs/heads/main",
+    "repo:7ussen2del/auth-service:ref:refs/heads/main",
+    "repo:7ussen2del/application-service:ref:refs/heads/main",
+    "repo:7ussen2del/build-service:ref:refs/heads/main",
+    "repo:7ussen2del/deployment-service:ref:refs/heads/main"
+  ]
+}
