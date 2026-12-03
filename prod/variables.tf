@@ -1,3 +1,27 @@
+
+# IAM
+
+variable "iam_roles" {
+  description = "IAM Roles and their trust relationships"
+
+  type = map(object({
+    name    = string
+    actions = set(string)
+    service = string
+  }))
+}
+
+variable "role_attachments" {
+  description = "Managed policies attached to IAM roles"
+
+  type = map(object({
+    role_key   = string
+    policy_arn = string
+  }))
+}
+
+
+
 variable "aws_region" {
   description = "AWS Region"
   type        = string
@@ -38,4 +62,56 @@ variable "private_subnet_cidrs" {
   description = "CIDR blocks for the three private subnets"
   type        = list(string)
   default     = ["10.0.16.0/20", "10.0.32.0/20", "10.0.48.0/20"]
+}
+
+
+#EKS
+
+variable "cluster_name" {
+  description = "Name of the EKS cluster"
+  type        = string
+}
+
+variable "cluster_version" {
+  description = "Kubernetes version"
+  type        = string
+}
+
+variable "authentication_mode" {
+  description = "EKS authentication mode"
+  type        = string
+}
+
+variable "max_unavailable" {
+  description = "Maximum unavailable nodes during updates"
+  type        = number
+  default     = 1
+}
+
+variable "node_groups" {
+  description = "EKS managed node groups configuration"
+
+  type = map(object({
+    instance_types = list(string)
+
+    desired_size = number
+    min_size     = number
+    max_size     = number
+
+    labels = map(string)
+
+    taints = list(object({
+      key    = string
+      value  = string
+      effect = string
+    }))
+  }))
+}
+
+variable "eks_addons" {
+  type = set(string)
+  default = [
+    "aws-secrets-store-csi-driver-provider",
+    "aws-ebs-csi-driver"
+  ]
 }
