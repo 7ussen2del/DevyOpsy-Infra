@@ -13,3 +13,28 @@ variable "ecr_repo_arns" {
   type        = list(string)
   description = "List of ECR repository ARNs that GitHub Actions is allowed to push/pull images to"
 }
+
+variable "iam_roles" {
+  description = "IAM Roles and their trust relationships"
+
+  type = map(object({
+    name    = string
+    actions = set(string)
+    service = string
+  }))
+}
+
+variable "role_attachments" {
+  description = "Managed policies attached to IAM roles"
+
+  type = map(object({
+    role_key   = string
+    policy_arn = string
+  }))
+}
+
+variable "eks_cluster_name" {
+  type        = string
+  default     = ""
+  description = "EKS cluster name to grant GitHub Actions eks:DescribeCluster access (leave empty to disable)"
+}

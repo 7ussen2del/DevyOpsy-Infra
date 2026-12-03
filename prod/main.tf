@@ -24,8 +24,8 @@ module "eks" {
 
 
   node_groups = var.node_groups
-  eks_addons = var.eks_addons
-  
+  eks_addons  = var.eks_addons
+
   depends_on = [
     module.iam
   ]
@@ -52,8 +52,10 @@ module "ecr_repository" {
 
 module "iam" {
   source              = "../modules/iam"
+  environment         = var.environment
   github_allowed_subs = var.github_allowed_subs
   ecr_repo_arns       = [for v in module.ecr_repository : v.repository_arn]
-  environment         = var.environment
-
+  eks_cluster_name    = var.cluster_name
+  iam_roles           = var.iam_roles
+  role_attachments    = var.role_attachments
 }

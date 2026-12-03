@@ -131,7 +131,7 @@ role_attachments = {
   }
 
   ebs-csi-policy = {
-  role_key   = "ng-role"
-  policy_arn = "arn:aws:iam::aws:policy/AmazonEBSCSIDriverPolicy"
+    role_key   = "ng-role"
+    policy_arn = "arn:aws:iam::aws:policy/AmazonEBSCSIDriverPolicy"
   }
 }

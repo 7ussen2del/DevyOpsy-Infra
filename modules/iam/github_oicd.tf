@@ -80,3 +80,27 @@ resource "aws_iam_role_policy" "github_ecr_push" {
   role   = aws_iam_role.github_actions.id
   policy = data.aws_iam_policy_document.github_ecr_push.json
 }
+
+
+data "aws_caller_identity" "current" {}
+data "aws_region" "current" {}
+
+data "aws_iam_policy_document" "github_eks_describe" {
+  count = var.eks_cluster_name != "" ? 1 : 0
+
+  statement {
+    sid       = "AllowDescribeEKSCluster"
+    effect    = "Allow"
+    actions   = ["eks:DescribeCluster"]
+    resources = [
+      "arn:aws:eks:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:cluster/${var.eks_cluster_name}"
+    ]
+  }
+}
+
+resource "aws_iam_role_policy" "github_eks_describe" {
+  count  = var.eks_cluster_name != "" ? 1 : 0
+  name   = "autodeploy-gha-eks-describe"
+  role   = aws_iam_role.github_actions.id
+  policy = data.aws_iam_policy_document.github_eks_describe[0].json
+}

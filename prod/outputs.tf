@@ -18,3 +18,7 @@ output "repository_urls" {
 output "repository_arns" {
   value = { for k, v in module.ecr_repository : k => v.repository_arn }
 }
+
+output "load_balancer_controller_role_arn" {
+  value = module.iam.load_balancer_controller_role_arn
+}
