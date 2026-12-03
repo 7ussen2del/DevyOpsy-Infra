@@ -115,3 +115,20 @@ variable "eks_addons" {
     "aws-ebs-csi-driver"
   ]
 }
+variable "max_image_count" {
+  description = "Maximum number of recent images to retain in the ECR repository before expiring older ones."
+  type        = number
+  default     = 3
+}
+
+variable "force_delete" {
+  description = "If true, allows deleting the ECR repository even if it still contains images."
+  type        = bool
+  default     = false
+}
+
+variable "image_tag_mutability" {
+  description = "Tag mutability setting for the repository. Use IMMUTABLE to prevent overwriting existing image tags, or MUTABLE to allow it."
+  type        = string
+  default     = "IMMUTABLE"
+}

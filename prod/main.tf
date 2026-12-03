@@ -36,3 +36,22 @@ module "eks" {
     module.iam
   ]
 }
+locals {
+  platform_repos = {
+    frontend            = "autodeploy/frontend"
+    auth_service        = "autodeploy/auth-service"
+    application_service = "autodeploy/application-service"
+    build_service       = "autodeploy/build-service"
+    deploy_service      = "autodeploy/deploy-service"
+  }
+}
+
+module "ecr_repository" {
+  for_each             = local.platform_repos
+  source               = "../modules/ecr"
+  repo_name            = each.value
+  environment          = var.environment
+  image_tag_mutability = var.image_tag_mutability
+  force_delete         = var.force_delete
+  max_image_count      = var.max_image_count
+}
