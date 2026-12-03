@@ -39,3 +39,21 @@ variable "private_subnet_cidrs" {
   type        = list(string)
   default     = ["10.0.16.0/20", "10.0.32.0/20", "10.0.48.0/20"]
 }
+
+variable "max_image_count" {
+  description = "Maximum number of recent images to retain in the ECR repository before expiring older ones."
+  type        = number
+  default     = 3
+}
+
+variable "force_delete" {
+  description = "If true, allows deleting the ECR repository even if it still contains images."
+  type        = bool
+  default     = false
+}
+
+variable "image_tag_mutability" {
+  description = "Tag mutability setting for the repository. Use IMMUTABLE to prevent overwriting existing image tags, or MUTABLE to allow it."
+  type        = string
+  default     = "IMMUTABLE"
+}
