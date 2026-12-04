@@ -27,3 +27,19 @@ variable "private_subnet_cidrs" {
   description = "CIDR blocks for the three private subnets"
   type        = list(string)
 }
+
+variable "cluster_name" {
+  type        = string
+  description = "EKS cluster name for ALB subnet discovery tags"
+}
+
+variable "eks_addons" {
+  type = set(string)
+  default = [
+    "vpc-cni",
+    "coredns",
+    "kube-proxy",
+    "aws-ebs-csi-driver",
+    "eks-pod-identity-agent"
+  ]
+}

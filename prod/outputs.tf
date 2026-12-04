@@ -42,3 +42,11 @@ output "certificate_arn" {
 output "domain_validation_options" {
   value = module.acm.domain_validation_options
 }
+
+output "cluster_name" {
+  value = module.eks.cluster_name
+}
+
+output "cluster_endpoint" {
+  value = module.eks.cluster_endpoint
+}

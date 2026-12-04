@@ -8,6 +8,7 @@ module "vpc" {
   azs                  = var.azs
   public_subnet_cidrs  = var.public_subnet_cidrs
   private_subnet_cidrs = var.private_subnet_cidrs
+  cluster_name         = var.cluster_name
 }
 
 
@@ -26,10 +27,39 @@ module "eks" {
   node_groups = var.node_groups
   eks_addons  = var.eks_addons
 
-  depends_on = [
-    module.iam
-  ]
+  depends_on = [module.iam, module.vpc]
 }
+
+resource "aws_eks_pod_identity_association" "lb_controller" {
+  cluster_name    = module.eks.cluster_name
+  namespace       = "kube-system"
+  service_account = "aws-load-balancer-controller"
+  role_arn        = module.iam.load_balancer_controller_role_arn
+}
+
+resource "aws_eks_access_entry" "github_actions" {
+  cluster_name  = module.eks.cluster_name
+  principal_arn = module.iam.github_actions_role_arn
+  type          = "STANDARD"
+}
+
+resource "aws_eks_access_policy_association" "github_actions_deploy" {
+  cluster_name  = module.eks.cluster_name
+  principal_arn = module.iam.github_actions_role_arn
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSEditPolicy"
+
+  access_scope {
+    type       = "namespace"
+    namespaces = ["default", "autodeploy"]
+  }
+
+  depends_on = [aws_eks_access_entry.github_actions]
+}
+
+
+
+
+
 locals {
   platform_repos = {
     frontend            = "autodeploy/frontend"

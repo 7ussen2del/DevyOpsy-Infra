@@ -7,9 +7,14 @@ resource "aws_eks_cluster" "k8s" {
   access_config {
     authentication_mode = var.authentication_mode
   }
+  upgrade_policy {
+    support_type = "STANDARD"
+  }
 
   vpc_config {
-    subnet_ids = var.subnet_ids
+    subnet_ids              = var.subnet_ids
+    endpoint_private_access = true
+    endpoint_public_access  = true
   }
 }
 

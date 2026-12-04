@@ -108,13 +108,6 @@ variable "node_groups" {
   }))
 }
 
-variable "eks_addons" {
-  type = set(string)
-  default = [
-    "aws-secrets-store-csi-driver-provider",
-    "aws-ebs-csi-driver"
-  ]
-}
 variable "max_image_count" {
   description = "Maximum number of recent images to retain in the ECR repository before expiring older ones."
   type        = number
@@ -161,4 +154,16 @@ variable "subject_alternative_names" {
   type        = list(string)
   default     = []
   description = "Additional domain names (SANs) for the ACM certificate"
+}
+
+variable "eks_addons" {
+  type = set(string)
+  default = [
+    "vpc-cni",
+    "coredns",
+    "kube-proxy",
+    "aws-ebs-csi-driver",
+    "eks-pod-identity-agent",
+    "aws-secrets-store-csi-driver-provider"
+  ]
 }

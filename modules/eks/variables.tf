@@ -53,7 +53,11 @@ variable "node_groups" {
 variable "eks_addons" {
   type = set(string)
   default = [
-    "aws-secrets-store-csi-driver-provider",
-    "aws-ebs-csi-driver"
+    "vpc-cni",
+    "coredns",
+    "kube-proxy",
+    "aws-ebs-csi-driver",
+    "eks-pod-identity-agent",
+    "aws-secrets-store-csi-driver-provider"
   ]
 }
