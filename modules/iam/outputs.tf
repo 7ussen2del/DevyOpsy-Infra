@@ -29,3 +29,7 @@ output "ebs_csi_role_arn" {
   description = "ARN of the IAM role for EBS CSI driver Pod Identity"
   value       = aws_iam_role.ebs_csi.arn
 }
+
+output "external_secrets_role_arn" {
+  value = aws_iam_role.external_secrets.arn
+}
