@@ -37,6 +37,14 @@ resource "aws_eks_pod_identity_association" "lb_controller" {
   role_arn        = module.iam.load_balancer_controller_role_arn
 }
 
+resource "aws_eks_pod_identity_association" "ebs_csi_controller" {
+  cluster_name    = module.eks.cluster_name
+  namespace       = "kube-system"
+  service_account = "ebs-csi-controller-sa"
+  role_arn        = module.iam.ebs_csi_role_arn
+
+  depends_on = [module.iam]
+}
 resource "aws_eks_access_entry" "github_actions" {
   cluster_name  = module.eks.cluster_name
   principal_arn = module.iam.github_actions_role_arn
@@ -56,8 +64,23 @@ resource "aws_eks_access_policy_association" "github_actions_deploy" {
   depends_on = [aws_eks_access_entry.github_actions]
 }
 
+resource "aws_eks_access_entry" "cluster_admin" {
+  cluster_name  = module.eks.cluster_name
+  principal_arn = module.iam.eks_admin_role_arn
+  type          = "STANDARD"
+}
 
+resource "aws_eks_access_policy_association" "cluster_admin" {
+  cluster_name  = module.eks.cluster_name
+  principal_arn = aws_eks_access_entry.cluster_admin.principal_arn
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
 
+  access_scope {
+    type = "cluster"
+  }
+
+  depends_on = [aws_eks_access_entry.cluster_admin]
+}
 
 
 locals {
@@ -81,13 +104,14 @@ module "ecr_repository" {
 }
 
 module "iam" {
-  source              = "../modules/iam"
-  environment         = var.environment
-  github_allowed_subs = var.github_allowed_subs
-  ecr_repo_arns       = [for v in module.ecr_repository : v.repository_arn]
-  eks_cluster_name    = var.cluster_name
-  iam_roles           = var.iam_roles
-  role_attachments    = var.role_attachments
+  source                   = "../modules/iam"
+  environment              = var.environment
+  github_allowed_subs      = var.github_allowed_subs
+  ecr_repo_arns            = [for v in module.ecr_repository : v.repository_arn]
+  eks_cluster_name         = var.cluster_name
+  iam_roles                = var.iam_roles
+  role_attachments         = var.role_attachments
+  eks_admin_principal_arns = var.eks_admin_principal_arns
 }
 
 module "secrets" {

@@ -132,7 +132,7 @@ role_attachments = {
 
   ebs-csi-policy = {
     role_key   = "ng-role"
-    policy_arn = "arn:aws:iam::aws:policy/AmazonEBSCSIDriverPolicy"
+    policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
   }
 }
 
@@ -166,4 +166,8 @@ domain_name = "hussien.store"
 
 subject_alternative_names = [
   "www.hussien.store"
+]
+
+eks_admin_principal_arns = [
+  "arn:aws:iam::376432388940:user/hessien_adel"
 ]

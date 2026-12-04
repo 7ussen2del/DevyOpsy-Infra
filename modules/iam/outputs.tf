@@ -19,3 +19,13 @@ output "load_balancer_controller_role_arn" {
   value       = aws_iam_role.lb_controller.arn
   description = "ARN of the AWS Load Balancer Controller IAM Role"
 }
+
+output "eks_admin_role_arn" {
+  description = "ARN of the IAM role for EKS cluster administrators"
+  value       = aws_iam_role.eks_admin.arn
+}
+
+output "ebs_csi_role_arn" {
+  description = "ARN of the IAM role for EBS CSI driver Pod Identity"
+  value       = aws_iam_role.ebs_csi.arn
+}

@@ -167,3 +167,9 @@ variable "eks_addons" {
     "aws-secrets-store-csi-driver-provider"
   ]
 }
+
+
+variable "eks_admin_principal_arns" {
+  description = "IAM User or Role ARNs allowed to assume the EKS Admin role"
+  type        = list(string)
+}

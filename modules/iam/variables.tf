@@ -38,3 +38,9 @@ variable "eks_cluster_name" {
   default     = ""
   description = "EKS cluster name to grant GitHub Actions eks:DescribeCluster access (leave empty to disable)"
 }
+
+
+variable "eks_admin_principal_arns" {
+  description = "IAM User or Role ARNs allowed to assume the EKS Admin role"
+  type        = list(string)
+}
