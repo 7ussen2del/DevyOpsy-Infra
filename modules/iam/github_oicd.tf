@@ -89,9 +89,9 @@ data "aws_iam_policy_document" "github_eks_describe" {
   count = var.eks_cluster_name != "" ? 1 : 0
 
   statement {
-    sid       = "AllowDescribeEKSCluster"
-    effect    = "Allow"
-    actions   = ["eks:DescribeCluster"]
+    sid     = "AllowDescribeEKSCluster"
+    effect  = "Allow"
+    actions = ["eks:DescribeCluster"]
     resources = [
       "arn:aws:eks:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:cluster/${var.eks_cluster_name}"
     ]

@@ -4,18 +4,18 @@ variable "repo_name" {
 }
 
 variable "environment" {
-  type        = string
-  default     = "prod"
+  type    = string
+  default = "prod"
 }
 
 variable "force_delete" {
-  type        = bool
-  default     = false
-  }
+  type    = bool
+  default = false
+}
 
 variable "image_tag_mutability" {
-  type        = string
-  default     = "IMMUTABLE"
+  type    = string
+  default = "IMMUTABLE"
 }
 
 variable "max_image_count" {

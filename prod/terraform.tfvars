@@ -135,3 +135,35 @@ role_attachments = {
     policy_arn = "arn:aws:iam::aws:policy/AmazonEBSCSIDriverPolicy"
   }
 }
+
+# SECRETS MANAGER
+
+secrets = {
+  database = {
+    description = "Database credentials for autodeploy prod"
+  }
+  auth = {
+    description = "Authentication and JWT signing keys"
+  }
+  application = {
+    description = "General application secrets and service tokens"
+  }
+  build = {
+    description = "Build service callback tokens and webhooks"
+  }
+  deploy = {
+    description = "Deployment service secrets"
+  }
+  jenkins = {
+    description = "Jenkins credentials"
+  }
+}
+
+
+# ACM
+
+domain_name = "hussien.store"
+
+subject_alternative_names = [
+  "www.hussien.store"
+]

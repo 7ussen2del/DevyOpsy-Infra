@@ -20,7 +20,7 @@ resource "aws_eks_node_group" "node_groups" {
   node_group_name = "${var.cluster_name}-${each.key}"
   node_role_arn   = var.role_arn["ng-role"]
 
-  subnet_ids    = var.subnet_ids
+  subnet_ids     = var.subnet_ids
   instance_types = each.value.instance_types
   capacity_type  = "ON_DEMAND"
 

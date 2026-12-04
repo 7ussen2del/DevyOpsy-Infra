@@ -59,3 +59,19 @@ module "iam" {
   iam_roles           = var.iam_roles
   role_attachments    = var.role_attachments
 }
+
+module "secrets" {
+  source       = "../modules/secrets"
+  project_name = var.project_name
+  environment  = var.environment
+  secrets      = var.secrets
+}
+
+
+module "acm" {
+  source                    = "../modules/acm"
+  project_name              = var.project_name
+  environment               = var.environment
+  domain_name               = var.domain_name
+  subject_alternative_names = var.subject_alternative_names
+}

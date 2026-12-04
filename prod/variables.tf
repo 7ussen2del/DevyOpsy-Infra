@@ -143,3 +143,22 @@ variable "github_allowed_subs" {
     "repo:7ussen2del/deployment-service:ref:refs/heads/main"
   ]
 }
+
+variable "secrets" {
+  type = map(object({
+    description = string
+  }))
+  description = "Application secrets to create in AWS Secrets Manager"
+}
+
+
+variable "domain_name" {
+  type        = string
+  description = "Primary domain name for the platform"
+}
+
+variable "subject_alternative_names" {
+  type        = list(string)
+  default     = []
+  description = "Additional domain names (SANs) for the ACM certificate"
+}
