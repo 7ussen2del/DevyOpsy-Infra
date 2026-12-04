@@ -39,7 +39,7 @@ max_unavailable = 1
 
 node_groups = {
 
-  general-a = {
+  devyopsy = {
     instance_types = ["t3.small"]
 
     desired_size = 1
@@ -47,14 +47,13 @@ node_groups = {
     max_size     = 2
 
     labels = {
-      workload = "general"
-      zone     = "general-a"
+      workload = "devyopsy"
     }
 
     taints = []
   }
 
-  general-b = {
+   apps = {
     instance_types = ["t3.small"]
 
     desired_size = 1
@@ -62,8 +61,7 @@ node_groups = {
     max_size     = 2
 
     labels = {
-      workload = "general"
-      zone     = "general-b"
+      workload = "apps"
     }
 
     taints = []
