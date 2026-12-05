@@ -38,24 +38,22 @@ authentication_mode = "API_AND_CONFIG_MAP"
 max_unavailable = 1
 
 node_groups = {
-
   devyopsy = {
     instance_types = ["t3.small"]
 
-    desired_size = 2
-    min_size     = 1
-    max_size     = 3
+    desired_size = 5
+    min_size     = 2
+    max_size     = 5
 
     labels = {
       workload = "devyopsy"
       zone     = "general-a"
     }
 
-
     taints = []
   }
 
-   apps = {
+  apps = {
     instance_types = ["t3.small"]
 
     desired_size = 1
@@ -71,24 +69,24 @@ node_groups = {
   }
 
   sonarqube = {
-  instance_types = ["c7i-flex.large"]
+    instance_types = ["c7i-flex.large"]
 
-  desired_size = 1
-  min_size     = 1
-  max_size     = 1
+    desired_size = 1
+    min_size     = 1
+    max_size     = 1
 
-  labels = {
-    workload = "sonarqube"
-  }
-
-  taints = [
-    {
-      key    = "dedicated"
-      value  = "sonarqube"
-      effect = "NO_SCHEDULE"
+    labels = {
+      workload = "sonarqube"
     }
-  ]
-}
+
+    taints = [
+      {
+        key    = "dedicated"
+        value  = "sonarqube"
+        effect = "NO_SCHEDULE"
+      }
+    ]
+  }
 
   build = {
     instance_types = ["c7i-flex.large"]
@@ -110,7 +108,6 @@ node_groups = {
     ]
   }
 }
-
 # IAM
 
 iam_roles = {

@@ -11,6 +11,7 @@ provider "helm" {
   }
 }
 
+# install AWS Load Balancer Controller.
 resource "helm_release" "aws_load_balancer_controller" {
   name       = "aws-load-balancer-controller"
   repository = "https://aws.github.io/eks-charts"
@@ -43,6 +44,7 @@ resource "helm_release" "aws_load_balancer_controller" {
   depends_on = [aws_eks_pod_identity_association.lb_controller]
 }
 
+# install External Secrets Operator.
 resource "helm_release" "external_secrets" {
   name             = "external-secrets"
   repository       = "oci://ghcr.io/external-secrets/charts"
