@@ -11,4 +11,7 @@ resource "aws_secretsmanager_secret" "this" {
     Service     = each.key
     ManagedBy   = "terraform"
   }
+    lifecycle {
+    prevent_destroy = true
+  }
 }

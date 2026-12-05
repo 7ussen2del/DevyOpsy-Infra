@@ -129,11 +129,11 @@ variable "image_tag_mutability" {
 variable "github_allowed_subs" {
   type = list(string)
   default = [
-    "repo:7ussen2del/DevyOpsy-frontend:ref:refs/heads/main",
-    "repo:7ussen2del/auth-service:ref:refs/heads/main",
-    "repo:7ussen2del/application-service:ref:refs/heads/main",
-    "repo:7ussen2del/build-service:ref:refs/heads/main",
-    "repo:7ussen2del/deployment-service:ref:refs/heads/main"
+    "repo:7ussen2del@176431014/DevyOpsy-frontend@1482287076:*",
+    "repo:7ussen2del@176431014/auth-service@1393869541:*",
+    "repo:7ussen2del@176431014/application-service@1393874201:*",
+    "repo:7ussen2del@176431014/build-service@1393876317:*",
+    "repo:7ussen2del@176431014/deployment-service@1393877361:*"
   ]
 }
 

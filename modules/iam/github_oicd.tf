@@ -32,7 +32,7 @@ data "aws_iam_policy_document" "github_trust" {
     }
 
     condition {
-      test     = "StringEquals"
+      test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
       values   = var.github_allowed_subs
     }

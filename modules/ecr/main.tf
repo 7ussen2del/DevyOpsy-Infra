@@ -7,6 +7,10 @@ resource "aws_ecr_repository" "this" {
     scan_on_push = true
   }
 
+  lifecycle {
+    prevent_destroy = true
+  }
+  
   encryption_configuration {
     encryption_type = "AES256"
   }

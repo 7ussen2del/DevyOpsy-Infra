@@ -71,3 +71,4 @@ resource "aws_eks_addon" "addons" {
     aws_eks_node_group.node_groups
   ]
 }
+

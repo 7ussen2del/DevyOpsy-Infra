@@ -42,13 +42,15 @@ node_groups = {
   devyopsy = {
     instance_types = ["t3.small"]
 
-    desired_size = 1
+    desired_size = 2
     min_size     = 1
-    max_size     = 2
+    max_size     = 3
 
     labels = {
       workload = "devyopsy"
+      zone     = "general-a"
     }
+
 
     taints = []
   }
@@ -62,16 +64,37 @@ node_groups = {
 
     labels = {
       workload = "apps"
+      zone     = "general-b"
     }
 
     taints = []
   }
 
+  sonarqube = {
+  instance_types = ["c7i-flex.large"]
+
+  desired_size = 1
+  min_size     = 1
+  max_size     = 1
+
+  labels = {
+    workload = "sonarqube"
+  }
+
+  taints = [
+    {
+      key    = "dedicated"
+      value  = "sonarqube"
+      effect = "NO_SCHEDULE"
+    }
+  ]
+}
+
   build = {
     instance_types = ["c7i-flex.large"]
 
-    desired_size = 0
-    min_size     = 0
+    desired_size = 1
+    min_size     = 1
     max_size     = 1
 
     labels = {
@@ -87,7 +110,6 @@ node_groups = {
     ]
   }
 }
-
 
 # IAM
 
@@ -154,6 +176,9 @@ secrets = {
   }
   jenkins = {
     description = "Jenkins credentials"
+  }
+  sonarqube_postgresql = {
+    description = "PostgreSQL credentials for SonarQube"
   }
 }
 
