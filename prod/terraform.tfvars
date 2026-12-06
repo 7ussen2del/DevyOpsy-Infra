@@ -156,24 +156,22 @@ role_attachments = {
 # SECRETS MANAGER
 
 secrets = {
-  database = {
-    description = "Database credentials for autodeploy prod"
+  internal = {
+    description = "Shared database credentials and internal service tokens"
   }
+
   auth = {
-    description = "Authentication and JWT signing keys"
+    description = "Authentication keys and JWT signing keys"
   }
-  application = {
-    description = "General application secrets and service tokens"
-  }
-  build = {
-    description = "Build service callback tokens and webhooks"
-  }
+
   deploy = {
-    description = "Deployment service secrets"
+    description = "Deployment service credentials and Gitea token"
   }
+
   jenkins = {
-    description = "Jenkins credentials"
+    description = "Jenkins credentials for build service"
   }
+
   sonarqube_postgresql = {
     description = "PostgreSQL credentials for SonarQube"
   }
