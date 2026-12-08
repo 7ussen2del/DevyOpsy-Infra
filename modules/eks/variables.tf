@@ -58,6 +58,5 @@ variable "eks_addons" {
     "kube-proxy",
     "aws-ebs-csi-driver",
     "eks-pod-identity-agent",
-    "aws-secrets-store-csi-driver-provider"
   ]
 }
